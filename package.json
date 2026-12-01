@@ -1,7 +1,7 @@
 {
   "name": "task_management",
   "version": "1.0.0",
-  "description": "",
+  "description": "used to manage tasks",
   "main": "index.js",
   "scripts": {
     "start": "node src/server.js",
@@ -9,7 +9,7 @@
     "dev": "nodemon src/server.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "ofc ME",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
