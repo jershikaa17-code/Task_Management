@@ -6,7 +6,8 @@ app.use(express.json());
 const PORT = 3000;
 
 
-const JWT_SECRET = process.env.JWT_SECRET;
+const config = require("./config");
+const JWT_SECRET = config.jwt.secret;
 const users = [
   { id: 1, username: 'Ananya', password: 'Hello', role: 'user' }
 ];
