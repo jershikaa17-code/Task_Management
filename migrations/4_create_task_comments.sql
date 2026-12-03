@@ -1,0 +1,7 @@
+CREATE TABLE task_comments (
+    id SERIAL PRIMARY KEY,
+    task_id INTEGER NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+    comment TEXT NOT NULL CHECK (LENGTH(TRIM(comment)) > 0),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
