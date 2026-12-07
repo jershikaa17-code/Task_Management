@@ -15,7 +15,7 @@ app.use("/api/projects", projectRoutes);
 const projectMemberRoutes = require("./routes/projectMember.routes");
 app.use("/api/projects", projectMemberRoutes);
 if (config.nodeEnv === "production" && allowedOrigins.includes("*")) {
-    throw new Error("Wildcard CORS origin is not allowed in production");
+    throw new Error("not allowed to use '*' in production for CORS origins");
 }
 const corsOptions = {
     origin: (origin, callback) => {
