@@ -10,6 +10,10 @@ const requiredVariables = [
     'DB_NAME'
 ];
 
+
+
+
+
 const missingVariables = requiredVariables.filter(variable => !process.env[variable]);
 
 if (missingVariables.length > 0) {
@@ -32,6 +36,7 @@ const config = Object.freeze({
         poolMax: Number(process.env.DB_POOL_MAX || 10)
     }),
 
+
     jwt: Object.freeze({
         secret: process.env.JWT_SECRET,
         expiresIn: process.env.JWT_EXPIRES_IN || '1d'
@@ -43,6 +48,7 @@ const config = Object.freeze({
             .map(origin => origin.trim())
             .filter(Boolean)
     }),
+
 
     loginRateLimit: Object.freeze({
         max: Number(process.env.LOGIN_RATE_LIMIT_MAX || 5),

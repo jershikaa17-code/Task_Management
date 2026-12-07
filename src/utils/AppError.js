@@ -1,4 +1,3 @@
-
 class AppError extends Error {
     constructor(message, statusCode, code, details) {
         super(message);
@@ -10,6 +9,7 @@ class AppError extends Error {
         this.isOperational = true;
     }
 }
+
 class ValidationError extends AppError {
     constructor(message = "Invalid input", details) {
         super(message, 400, "VALIDATION_ERROR", details);
@@ -34,17 +34,11 @@ class NotFoundError extends AppError {
     }
 }
 
-class ConflictError extends AppError {
-    constructor(message = "Conflict", details) {
-        super(message, 409, "CONFLICT", details);
-    }
-}
 
 module.exports = {
     AppError,
     ValidationError,
     UnauthorizedError,
     ForbiddenError,
-    NotFoundError,
-    ConflictError
+    NotFoundError
 };

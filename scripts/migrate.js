@@ -49,7 +49,7 @@ async function runMigrations() {
         }
     }
 
-    console.log("Migrations completed!");
+    console.log("Migrations completed...");
 }
 runMigrations()
     .catch(error => {

@@ -1,4 +1,3 @@
-
 const config = require("../config");
 function requestLogger(req, res, next) {
     if (config.nodeEnv === "test") {

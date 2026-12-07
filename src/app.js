@@ -11,7 +11,10 @@ const app = express();
 const validate = require("./middleware/validate");
 const { projectIdParams, taskParams } = require("./validators/idValidator");
 const allowedOrigins = config.cors.origins;
-
+const projectRoutes = require("./routes/project.routes");
+app.use("/api/projects", projectRoutes);
+const projectMemberRoutes = require("./routes/projectMember.routes");
+app.use("/api/projects", projectMemberRoutes);
 if (config.nodeEnv === "production" && allowedOrigins.includes("*")) {
     throw new Error("Wildcard CORS origin is not allowed in production");
 }
@@ -32,7 +35,6 @@ app.use(cors(corsOptions));
 app.use(requestLogger);
 app.use(express.json({ limit: "100kb" }));
 const JWT_SECRET = config.jwt.secret;
-
 const users = [
     {
         id: 1,
